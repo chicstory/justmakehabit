@@ -4,6 +4,13 @@
 
 ---
 
+## [2026-12-04] 🪙 `gold-vs-fiat` 12월 최신 금 시세·환율 동기화 (`gold_fiat_data.json`)
+- **요청사항**: 최근 금값·환율 변동분을 `gold-vs-fiat` 시뮬레이터 데이터에 반영.
+- **수정한 내용**: `tools/update_gold_data.py` 실행으로 Yahoo Finance(`GC=F` $3,776.3/toz, `KRW=X` 1,319.7원, 1돈 600,838원) 2026-12-04 기준 시계열을 `tools/gold_fiat_data.json`에 갱신.
+- **앞으로 지킬 규칙**: 시세 갱신 시 `tools/update_gold_data.py`를 실행해 `gold_fiat_data.json` 단일 진실 JSON만 갱신한다.
+
+---
+
 ## [2026-12-04] 📈 증권사 수시 RP 수익률 최신화 (2.80% → 세전 3.05%)
 - **요청사항**: 미래에셋증권 수시 RP 수익률이 세전 연 3.05%로 인상됨에 따라 전사 거시 지표 및 RP 계산기 기본값 동기화.
 - **수정한 내용**: 전 페이지(22개 HTML) 거시 지표·LNB 배너 및 `tools/rp-calculator.html` 기본 약정 이율(`3.05%`), 프리셋 칩을 일괄 업데이트.

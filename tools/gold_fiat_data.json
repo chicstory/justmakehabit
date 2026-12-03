@@ -2,14 +2,14 @@
   "meta": {
     "title": "금 vs 실용화폐 vs 부동산(서울아파트) 23년 실물가치 변동 시계열 (2004~2026)",
     "source": "Yahoo Finance (GC=F, KRW=X), KB국민은행·한국부동산원 서울 아파트 매매가격 시계열",
-    "updated": "2026-11-07",
+    "updated": "2026-12-04",
     "units": {
       "toz_to_g": 31.1034768,
       "don_to_g": 3.75,
       "kg_to_g": 1000.0
     },
     "start_date": "2004-01",
-    "end_date": "2026-11",
+    "end_date": "2026-12",
     "total_months": 235,
     "total_years": 23
   },
@@ -587,29 +587,29 @@
       "apt_return_pct": 355.1
     },
     {
-      "date": "2026-11",
+      "date": "2026-12",
       "year": 2026,
-      "month": 11,
-      "usdkrw": 1363.7,
+      "month": 12,
+      "usdkrw": 1319.7,
       "gold_usd": {
-        "g": 131.01,
-        "don": 491.29,
-        "toz": 4074.9,
-        "kg": 131011.1
+        "g": 121.41,
+        "don": 455.29,
+        "toz": 3776.3,
+        "kg": 121410.9
       },
       "gold_krw": {
-        "g": 178653,
-        "don": 669950,
-        "toz": 5556737,
-        "kg": 178653255
+        "g": 160223,
+        "don": 600838,
+        "toz": 4983508,
+        "kg": 160223489
       },
       "apt": {
         "price_krw": 1500000000,
-        "gold_kg": 8.4,
-        "gold_don": 2239
+        "gold_kg": 9.36,
+        "gold_don": 2497
       },
-      "fiat_power_usd": 9.9,
-      "fiat_power_krw": 8.5,
+      "fiat_power_usd": 10.6,
+      "fiat_power_krw": 9.5,
       "apt_return_pct": 380.8
     }
   ],
@@ -6699,29 +6699,29 @@
       "apt_return_pct": 380.8
     },
     {
-      "date": "2026-11",
+      "date": "2026-12",
       "year": 2026,
-      "month": 11,
-      "usdkrw": 1363.7,
+      "month": 12,
+      "usdkrw": 1319.7,
       "gold_usd": {
-        "g": 131.01,
-        "don": 491.29,
-        "toz": 4074.9,
-        "kg": 131011.1
+        "g": 121.41,
+        "don": 455.29,
+        "toz": 3776.3,
+        "kg": 121410.9
       },
       "gold_krw": {
-        "g": 178653,
-        "don": 669950,
-        "toz": 5556737,
-        "kg": 178653255
+        "g": 160223,
+        "don": 600838,
+        "toz": 4983508,
+        "kg": 160223489
       },
       "apt": {
         "price_krw": 1500000000,
-        "gold_kg": 8.4,
-        "gold_don": 2239
+        "gold_kg": 9.36,
+        "gold_don": 2497
       },
-      "fiat_power_usd": 9.9,
-      "fiat_power_krw": 8.5,
+      "fiat_power_usd": 10.6,
+      "fiat_power_krw": 9.5,
       "apt_return_pct": 380.8
     }
   ]
