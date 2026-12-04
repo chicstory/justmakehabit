@@ -253,7 +253,7 @@
         <a href="invest-scrap.html" class="holding-link-btn" style="margin-bottom:6px; background:#2563eb; color:#ffffff; border:1px solid #1d4ed8;">
           🏗️ 스크랩 &amp; 폐촉매 시세 →
         </a>
-        <a href="https://chicstory.github.io/metalsterminal/report.html" target="_blank" rel="noopener" class="holding-link-btn">
+        <a href="https://thapathlab.com/metalsterminal/report.html" target="_blank" rel="noopener" class="holding-link-btn">
           MetalsTerminal 전체 리포트 <i class="bi bi-box-arrow-up-right"></i>
         </a>
       </div>
@@ -270,7 +270,7 @@
 
   <script src="app.js"></script>
   <script>
-    const MT_BASE = 'https://chicstory.github.io/metalsterminal/data';
+    const MT_BASE = 'https://raw.githubusercontent.com/chicstory/metalsterminal/main/data';
     let pricesData = null;
     let historyData = null;
     let reportsMap = {};
@@ -314,11 +314,15 @@
     }
 
     function buildMiniSvgChart(key) {
-      if (!historyData || !Array.isArray(historyData.dates) || !historyData.series || !historyData.series[key]) {
+      if (!historyData || !historyData[key] || typeof historyData[key] !== 'object') {
         return '<div style="font-size:12px; color:#64748b;">30일 시계열 차트 데이터 없음</div>';
       }
-      const vals = historyData.series[key].filter(v => typeof v === 'number');
-      if (vals.length < 2) return '';
+      const entries = Object.entries(historyData[key])
+        .filter(([, v]) => typeof v === 'number' && !Number.isNaN(v))
+        .sort(([a], [b]) => a.localeCompare(b))
+        .slice(-30);
+      if (entries.length < 2) return '';
+      const vals = entries.map(([, v]) => v);
       const min = Math.min(...vals);
       const max = Math.max(...vals);
       const span = max - min || 1;
@@ -329,11 +333,11 @@
         const y = h - 10 - ((v - min) / span) * (h - 22);
         return `${x.toFixed(1)},${y.toFixed(1)}`;
       }).join(' ');
-      const firstDate = (historyData.dates[0] || '').slice(5);
-      const lastDate = (historyData.dates[historyData.dates.length - 1] || '').slice(5);
+      const firstDate = entries[0][0].slice(5);
+      const lastDate = entries[entries.length - 1][0].slice(5);
       return `
         <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-bottom:4px;">
-          <span>30일 추이 (${escapeHtml(firstDate)} ~ ${escapeHtml(lastDate)})</span>
+          <span>최근 ${entries.length}일 추이 (${escapeHtml(firstDate)} ~ ${escapeHtml(lastDate)})</span>
           <span>저점 ${min.toLocaleString()} / 고점 ${max.toLocaleString()}</span>
         </div>
         <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:86px; display:block;">
