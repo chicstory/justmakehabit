@@ -10,7 +10,37 @@ document.addEventListener('DOMContentLoaded', () => {
   calculateSalary(); // 초기 로드 시 10월 12일 입사 기준 계산 실행
   loadComments();
   fetchMacroData();  // 실시간 거시 경제 지표 자동 연동
+  fetchRadarSummary(); // 우측 사이드바 PLM/PLV 지수 연동
 });
+
+function fetchRadarSummary() {
+  const plmVal = document.getElementById('sidebarPlmVal');
+  const plmRet = document.getElementById('sidebarPlmRet');
+  const plvVal = document.getElementById('sidebarPlvVal');
+  const plvRet = document.getElementById('sidebarPlvRet');
+  if (!plmVal && !plvVal) return;
+
+  const tryFetch = (url) => fetch(url).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  tryFetch('radar/radar_data.json?v=' + Date.now())
+    .catch(() => tryFetch('../radar/radar_data.json?v=' + Date.now()))
+    .catch(() => tryFetch('https://justmakehabit.com/radar/radar_data.json?v=' + Date.now()))
+    .then(data => {
+      const idx = data && data.indices;
+      if (!idx) return;
+      const applyIdx = (valEl, retEl, item) => {
+        if (!item || !valEl) return;
+        valEl.textContent = Number(item.current).toFixed(2);
+        if (retEl) {
+          const pct = Number(item.return_pct);
+          retEl.textContent = `${pct >= 0 ? '+' : ''}${pct.toFixed(2)}%`;
+          retEl.style.color = pct >= 0 ? '#059669' : '#dc2626';
+        }
+      };
+      applyIdx(plmVal, plmRet, idx.plm100);
+      applyIdx(plvVal, plvRet, idx.plv100);
+    })
+    .catch(() => {});
+}
 
 /* ===================================================
    0. 거시 경제 지표 데일리 연동 (ThePathLab 아침 브리핑 동기화)
