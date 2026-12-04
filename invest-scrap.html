@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-35TWQWFQCJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-35TWQWFQCJ');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>justmakehabit - 스크랩 &amp; 폐촉매 시세 (MetalsTerminal)</title>
+  <meta name="description" content="LME 국제 시세 기반 철스크랩 5등급, 구리·신주·알루미늄·SUS 비철 수율 단가표 및 차종별 순정 폐촉매 매입가.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .scrap-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .sc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .sc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .scrap-tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .scrap-tab-btn {
+      border: 1px solid var(--border-color);
+      background: #f8fafc;
+      color: #475569;
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .scrap-tab-btn.active {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #ffffff;
+    }
+    .catalyst-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 640px) {
+      .catalyst-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .cat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .cat-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+    .cat-models {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 8px;
+      line-height: 1.45;
+    }
+    .cat-quote {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 글로벌 헤더 -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-wrap">
+        <span class="logo-badge">JMH</span>
+        <span class="logo-text">justmakehabit</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="h-nav-link">홈</a>
+        <a href="assets.html" class="h-nav-link">자산</a>
+        <a href="fitness.html" class="h-nav-link">체력</a>
+        <a href="thoughts.html" class="h-nav-link">사색</a>
+        <a href="invest.html" class="h-nav-link active">투자</a>
+        <a href="tools/mid-hire-calculator.html" class="h-nav-link">도구</a>
+        <a href="about.html" class="h-nav-link">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 투자 3단 레이아웃 -->
+  <div class="tools-layout-3col">
+    
+    <!-- 좌측: 투자 섹션 LNB -->
+    <aside class="sidebar-left">
+      <div class="tool-nav-card">
+        <div class="tool-nav-header">
+          <span class="tn-title">📈 투자 터미널</span>
+          <span class="tn-badge">3종 가동</span>
+        </div>
+        <ul class="tool-nav-list">
+          <li>
+            <a href="invest.html" class="tool-nav-item">
+              <span class="tni-icon">🎯</span>
+              <div class="tni-text">
+                <span class="tni-name">듀얼 레이더 (PLM·PLV)</span>
+                <span class="tni-desc">200종목 퀀트 · 해자 아코디언</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-metals.html" class="tool-nav-item">
+              <span class="tni-icon">⚡</span>
+              <div class="tni-text">
+                <span class="tni-name">국제 금속 시세</span>
+                <span class="tni-desc">철·비철·귀금속 12종 &amp; 리포트</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-scrap.html" class="tool-nav-item active">
+              <span class="tni-icon">🏗️</span>
+              <div class="tni-text">
+                <span class="tni-name">스크랩 &amp; 폐촉매</span>
+                <span class="tni-desc">철 5등급 · 비철 수율 · 조달청</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="tool-nav-footer">
+          * 실거래 수율 공식 기반 산출 (VAT 별도)
+        </div>
+      </div>
+    </aside>
+
+    <!-- 중앙 본문 -->
+    <main class="main-content-area type-tools">
+      
+      <section class="category-hero" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="ch-badge" style="margin-bottom:0; background:#ecfdf5; color:#059669;">SCRAP &amp; CATALYST</span>
+          <span id="scrapSyncBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:3px 10px; border-radius:999px;">불러오는 중...</span>
+        </div>
+        <h1 class="ch-title">🏗️ 스크랩 &amp; 순정 폐촉매 시세</h1>
+        <p class="ch-desc">
+          국제 LME·PGM 시세와 국내 유통 수율 공식을 결합한 철스크랩 5등급, 구리·신주·알루미늄·SUS 및 차종별 순정 폐촉매 기준 단가표입니다.
+        </p>
+      </section>
+
+      <!-- 1. 비철 실거래 단가표 (카테고리 탭) -->
+      <section class="scrap-card">
+        <div class="sc-head">
+          <span class="sc-title">🔩 비철 실거래 단가표 (수율 적용 원/kg)</span>
+          <span style="font-size:11.5px; color:#64748b;">도매(대형상) vs 소매(고물상)</span>
+        </div>
+        <div class="scrap-tab-row" id="nonFerrousTabs">
+          <button type="button" class="scrap-tab-btn active" onclick="switchScrapCat('copper', this)">구리 (동)</button>
+          <button type="button" class="scrap-tab-btn" onclick="switchScrapCat('brass', this)">신주 (황동)</button>
+          <button type="button" class="scrap-tab-btn" onclick="switchScrapCat('aluminum', this)">알루미늄</button>
+          <button type="button" class="scrap-tab-btn" onclick="switchScrapCat('special', this)">스텐(SUS)·특수</button>
+        </div>
+        <div class="radar-table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th style="min-width:170px;">등급 / 품목</th>
+                <th style="text-align:center;">수율</th>
+                <th style="text-align:right;">도매 단가</th>
+                <th style="text-align:right;">소매 예상</th>
+              </tr>
+            </thead>
+            <tbody id="nonFerrousBody">
+              <tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b;">로딩 중...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. 철스크랩 5등급 -->
+      <section class="scrap-card">
+        <div class="sc-head">
+          <span class="sc-title">🏭 철스크랩 5등급 기준 단가</span>
+          <span style="font-size:11.5px; color:#64748b;">제강사 납품 기준 환산</span>
+        </div>
+        <div class="radar-table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th style="min-width:170px;">등급</th>
+                <th style="text-align:center;">비율</th>
+                <th style="text-align:right;">도매 단가</th>
+                <th style="text-align:right;">소매 예상</th>
+              </tr>
+            </thead>
+            <tbody id="ironScrapBody">
+              <tr><td colspan="4" style="text-align:center; padding:24px; color:#64748b;">로딩 중...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3. 순정 폐촉매 매입단가표 -->
+      <section class="scrap-card">
+        <div class="sc-head">
+          <span class="sc-title">🚗 차종·엔진별 순정 폐촉매 매입단가</span>
+          <span style="font-size:11.5px; color:#64748b;">백금·팔라듐·로듐(PGM) 시세 연동</span>
+        </div>
+        <div class="catalyst-grid" id="catalystGrid">
+          <div style="grid-column:1/-1; text-align:center; padding:20px; color:#64748b;">로딩 중...</div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 우측: 거시 지표 & 바로가기 -->
+    <aside class="sidebar-right">
+      <div class="macro-card">
+        <div class="macro-header">
+          <span class="macro-title">📊 거시 경제 지표</span>
+          <span class="macro-badge" id="macroDate">12월 기준</span>
+        </div>
+        <div class="macro-list">
+          <div class="macro-item">
+            <span class="m-label">원/달러 환율</span>
+            <span class="m-val" id="macroUsdKrw">1,319.7원</span>
+          </div>
+          <div class="macro-item">
+            <span class="m-label">한국 기준금리</span>
+            <span class="m-val">3.25%</span>
+          </div>
+          <div class="macro-item">
+            <span class="m-label">증권사 수시 RP</span>
+            <span class="m-val highlight">3.05%</span>
+          </div>
+        </div>
+        <div class="macro-footer">
+          * MetalsTerminal 스크랩 수율 연동
+        </div>
+      </div>
+
+      <div class="holding-card">
+        <div class="holding-header">
+          <span class="holding-title">⚡ 국제 시세 연동</span>
+          <span class="holding-badge" style="background:#fef3c7; color:#b45309;">LME</span>
+        </div>
+        <p style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:10px;">
+          스크랩 단가의 기준이 되는 LME 국제 금속 시세와 30일 차트·AI 리포트를 확인하세요.
+        </p>
+        <a href="invest-metals.html" class="holding-link-btn" style="margin-bottom:6px; background:#2563eb; color:#ffffff; border:1px solid #1d4ed8;">
+          ⚡ 국제 금속 시세 보기 →
+        </a>
+        <a href="invest.html" class="holding-link-btn">
+          🎯 듀얼 레이더 (PLM·PLV) →
+        </a>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p class="f-copyright">© 2026 justmakehabit. All rights reserved.</p>
+      <p class="f-desc">매일의 작은 규율과 실측 데이터가 모여 단단한 자립을 만듭니다.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const SCRAP_URL = 'https://chicstory.github.io/metalsterminal/data/scrap.json';
+    let scrapData = null;
+    let activeCat = 'copper';
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function initScrapHub() {
+      try {
+        const res = await fetch(`${SCRAP_URL}?v=${Date.now()}`);
+        scrapData = await res.json();
+        const badge = document.getElementById('scrapSyncBadge');
+        if (badge && scrapData.updated_at) {
+          badge.textContent = scrapData.updated_at + ' 기준';
+        }
+        renderNonFerrous();
+        renderIronScrap();
+        renderCatalyst();
+      } catch (err) {
+        document.getElementById('nonFerrousBody').innerHTML =
+          '<tr><td colspan="4" style="text-align:center; padding:24px; color:#dc2626;">스크랩 데이터를 불러오지 못했습니다.</td></tr>';
+      }
+    }
+
+    function switchScrapCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll('#nonFerrousTabs .scrap-tab-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderNonFerrous();
+    }
+
+    function renderNonFerrous() {
+      const tbody = document.getElementById('nonFerrousBody');
+      const list = scrapData ? (scrapData[activeCat] || []) : [];
+      if (!list.length) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px; color:#64748b;">항목이 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(row => `
+        <tr>
+          <td>
+            <div style="font-weight:700; color:#0f172a;">${escapeHtml(row.name)}</div>
+            <div style="font-size:11px; color:#64748b;">${escapeHtml(row.name_sub || '')}</div>
+          </td>
+          <td style="text-align:center; font-family:'JetBrains Mono', monospace; font-size:12px;">${row.ratio_pct ? row.ratio_pct + '%' : '-'}</td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; font-weight:700;">${Number(row.price || row.wholesale || 0).toLocaleString()}원</td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; color:#475569;">${Number(row.retail || 0).toLocaleString()}원</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderIronScrap() {
+      const tbody = document.getElementById('ironScrapBody');
+      const list = scrapData ? (scrapData.iron_scrap || []) : [];
+      tbody.innerHTML = list.map(row => `
+        <tr>
+          <td>
+            <div style="font-weight:700; color:#0f172a;">${escapeHtml(row.name)}</div>
+            <div style="font-size:11px; color:#64748b;">${escapeHtml(row.name_sub || '')}</div>
+          </td>
+          <td style="text-align:center; font-family:'JetBrains Mono', monospace; font-size:12px;">${row.ratio_pct ? row.ratio_pct + '%' : '-'}</td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; font-weight:700;">${Number(row.wholesale || 0).toLocaleString()}원</td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; color:#475569;">${Number(row.retail || 0).toLocaleString()}원</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderCatalyst() {
+      const grid = document.getElementById('catalystGrid');
+      const list = scrapData ? (scrapData.catalyst_presets || []) : [];
+      grid.innerHTML = list.map(c => `
+        <div class="cat-box">
+          <div class="cat-name">${escapeHtml(c.name)}</div>
+          <div class="cat-models">${escapeHtml(c.models || '')}</div>
+          <div class="cat-quote">${Number(c.min_quote || 0).toLocaleString()}원 ~ ${Number(c.max_quote || 0).toLocaleString()}원</div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', initScrapHub);
+  </script>
+</body>
+</html>

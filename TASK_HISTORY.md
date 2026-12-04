@@ -4,6 +4,16 @@
 
 ---
 
+## [2026-12-04] 📈 투자(Invest) 3단 통합 허브 개편 (듀얼 레이더 · 국제 금속 · 스크랩)
+- **요청사항**: `도구` 섹션과 동일한 좌측 LNB 3단 레이아웃(`.tools-layout-3col`)을 `투자`에 적용하고, `radar`의 지수·차트/IF 시나리오와 `invest`의 콤팩트 테이블을 통합하며 `metalsterminal`의 국제시세·스크랩(직거래판 제외)을 하부 메뉴로 편입.
+- **수정한 내용**:
+  - `invest.html`: 좌측 LNB(`투자 터미널 3종 가동`) 적용, 상단에 PLM100/PLV100/SPY 벤치마크 KPI 3카드 + Chart.js 누적 지수 차트 이식, 5열 콤팩트 테이블 행 클릭 시 `핵심 해자 + 최상/최악 IF 시나리오 + 킬스위치 + 52주 레인지` 아코디언 펼침 구현.
+  - `invest-metals.html`, `invest-scrap.html` 신설: `metalsterminal`의 일일 자동화 JSON(`prices.json`, `history.json`, `reports.json`, `scrap.json`)을 실시간 연동해 12종 국제 금속 시세·30일 차트·AI 리포트 및 철 5등급·비철·폐촉매 단가표 제공.
+  - `sitemap.xml` 등록 완료.
+- **앞으로 지킬 규칙**: `투자` 섹션의 모든 서브 페이지는 `.tools-layout-3col` 좌측 LNB 3종(`invest.html`, `invest-metals.html`, `invest-scrap.html`) 구성을 공유한다.
+
+---
+
 ## [2026-12-04] 🪙 `gold-vs-fiat` 12월 최신 금 시세·환율 동기화 (`gold_fiat_data.json`)
 - **요청사항**: 최근 금값·환율 변동분을 `gold-vs-fiat` 시뮬레이터 데이터에 반영.
 - **수정한 내용**: `tools/update_gold_data.py` 실행으로 Yahoo Finance(`GC=F` $3,776.3/toz, `KRW=X` 1,319.7원, 1돈 600,838원) 2026-12-04 기준 시계열을 `tools/gold_fiat_data.json`에 갱신.

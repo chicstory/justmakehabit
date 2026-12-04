@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-35TWQWFQCJ"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-35TWQWFQCJ');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>justmakehabit - 국제 금속 시세 &amp; AI 리포트 (MetalsTerminal)</title>
+  <meta name="description" content="LME, NYMEX, Johnson Matthey 공식 고시 기준 철·비철·귀금속 12종 실시간 원화 시세, 30일 시계열 차트, 조달청 판매고시가 및 일일 AI 시장 리포트.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    .metal-section-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .msc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .msc-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .metal-row {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .metal-row:hover {
+      background-color: #f8fafc;
+    }
+    .metal-row.is-open {
+      background-color: #eff6ff;
+    }
+    .metal-detail-row {
+      background: #f8fafc;
+    }
+    .metal-detail-cell {
+      padding: 14px 16px !important;
+      border-top: none !important;
+    }
+    .diff-up { color: #dc2626; font-weight: 700; }
+    .diff-down { color: #2563eb; font-weight: 700; }
+    .diff-flat { color: #64748b; font-weight: 600; }
+    .mom-pill {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #475569;
+    }
+    .mom-pill.hot { background: #fef2f2; color: #dc2626; }
+    .mom-pill.cool { background: #eff6ff; color: #2563eb; }
+    .md-box {
+      display: grid;
+      gap: 10px;
+    }
+    .md-chart-wrap {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .md-report-box {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #2563eb;
+      border-radius: 0 10px 10px 0;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: #334155;
+    }
+    .md-report-title {
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .pps-table-wrap {
+      overflow-x: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 상단 글로벌 헤더 -->
+  <header class="site-header">
+    <div class="header-container">
+      <a href="index.html" class="logo-wrap">
+        <span class="logo-badge">JMH</span>
+        <span class="logo-text">justmakehabit</span>
+      </a>
+      <nav class="header-nav">
+        <a href="index.html" class="h-nav-link">홈</a>
+        <a href="assets.html" class="h-nav-link">자산</a>
+        <a href="fitness.html" class="h-nav-link">체력</a>
+        <a href="thoughts.html" class="h-nav-link">사색</a>
+        <a href="invest.html" class="h-nav-link active">투자</a>
+        <a href="tools/mid-hire-calculator.html" class="h-nav-link">도구</a>
+        <a href="about.html" class="h-nav-link">소개</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 투자 3단 레이아웃 -->
+  <div class="tools-layout-3col">
+    
+    <!-- 좌측: 투자 섹션 LNB -->
+    <aside class="sidebar-left">
+      <div class="tool-nav-card">
+        <div class="tool-nav-header">
+          <span class="tn-title">📈 투자 터미널</span>
+          <span class="tn-badge">3종 가동</span>
+        </div>
+        <ul class="tool-nav-list">
+          <li>
+            <a href="invest.html" class="tool-nav-item">
+              <span class="tni-icon">🎯</span>
+              <div class="tni-text">
+                <span class="tni-name">듀얼 레이더 (PLM·PLV)</span>
+                <span class="tni-desc">200종목 퀀트 · 해자 아코디언</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-metals.html" class="tool-nav-item active">
+              <span class="tni-icon">⚡</span>
+              <div class="tni-text">
+                <span class="tni-name">국제 금속 시세</span>
+                <span class="tni-desc">철·비철·귀금속 12종 &amp; 리포트</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-scrap.html" class="tool-nav-item">
+              <span class="tni-icon">🏗️</span>
+              <div class="tni-text">
+                <span class="tni-name">스크랩 &amp; 폐촉매</span>
+                <span class="tni-desc">철 5등급 · 비철 수율 · 조달청</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="tool-nav-footer">
+          * 매일 오전 09:00 KST 자동 수집(MetalsTerminal) 연동
+        </div>
+      </div>
+    </aside>
+
+    <!-- 중앙 본문 -->
+    <main class="main-content-area type-tools">
+      
+      <section class="category-hero" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="ch-badge" style="margin-bottom:0; background:#fef3c7; color:#b45309;">GLOBAL COMMODITIES</span>
+          <span id="metalsSyncBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:3px 10px; border-radius:999px;">불러오는 중...</span>
+        </div>
+        <h1 class="ch-title">⚡ 국제 금속 시세 &amp; AI 리포트</h1>
+        <p class="ch-desc">
+          LME·NYMEX·Johnson Matthey 기준 철·비철·귀금속 12종 원화 환산 시세입니다.<br>
+          <strong>품목 행을 클릭하면</strong> 30일 시계열 추이 차트와 당일 AI 시장·수급 요약 리포트가 펼쳐집니다.
+        </p>
+      </section>
+
+      <!-- 시세 섹션 컨테이너 -->
+      <div id="metalsSectionsWrap">
+        <div class="metal-section-card" style="text-align:center; color:#64748b; padding:36px;">
+          국제 금속 시세 데이터를 불러오는 중입니다...
+        </div>
+      </div>
+
+      <!-- 조달청 비축물자 판매고시가 -->
+      <section class="metal-section-card">
+        <div class="msc-head">
+          <span class="msc-title">🏛️ 조달청(PPS) 비축물자 판매고시가</span>
+          <span style="font-size:11.5px; color:#64748b;">공식 비축물자 방출 기준</span>
+        </div>
+        <div class="pps-table-wrap">
+          <table class="radar-table">
+            <thead>
+              <tr>
+                <th>품목</th>
+                <th style="text-align:right;">방출단가 (원/kg)</th>
+                <th style="text-align:right;">톤당 가격</th>
+                <th>주간 한도</th>
+                <th>고시일</th>
+              </tr>
+            </thead>
+            <tbody id="ppsTableBody">
+              <tr><td colspan="5" style="text-align:center; padding:20px; color:#64748b;">로딩 중...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 우측: 거시 지표 & 바로가기 -->
+    <aside class="sidebar-right">
+      <div class="macro-card">
+        <div class="macro-header">
+          <span class="macro-title">📊 거시 경제 지표</span>
+          <span class="macro-badge" id="macroDate">12월 기준</span>
+        </div>
+        <div class="macro-list">
+          <div class="macro-item">
+            <span class="m-label">원/달러 환율</span>
+            <span class="m-val" id="macroUsdKrw">1,319.7원</span>
+          </div>
+          <div class="macro-item">
+            <span class="m-label">한국 기준금리</span>
+            <span class="m-val">3.25%</span>
+          </div>
+          <div class="macro-item">
+            <span class="m-label">증권사 수시 RP</span>
+            <span class="m-val highlight">3.05%</span>
+          </div>
+        </div>
+        <div class="macro-footer">
+          * MetalsTerminal 실시간 환율·고시 기준
+        </div>
+      </div>
+
+      <div class="holding-card">
+        <div class="holding-header">
+          <span class="holding-title">🏗️ 실물 스크랩 연동</span>
+          <span class="holding-badge" style="background:#eff6ff; color:#2563eb;">현장 수율</span>
+        </div>
+        <p style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:10px;">
+          국제 시세를 바탕으로 계산된 국내 철스크랩 5등급, 구리·알루미늄 수율 및 순정 폐촉매 매입단가를 확인하세요.
+        </p>
+        <a href="invest-scrap.html" class="holding-link-btn" style="margin-bottom:6px; background:#2563eb; color:#ffffff; border:1px solid #1d4ed8;">
+          🏗️ 스크랩 &amp; 폐촉매 시세 →
+        </a>
+        <a href="https://chicstory.github.io/metalsterminal/report.html" target="_blank" rel="noopener" class="holding-link-btn">
+          MetalsTerminal 전체 리포트 <i class="bi bi-box-arrow-up-right"></i>
+        </a>
+      </div>
+    </aside>
+
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-container">
+      <p class="f-copyright">© 2026 justmakehabit. All rights reserved.</p>
+      <p class="f-desc">매일의 작은 규율과 실측 데이터가 모여 단단한 자립을 만듭니다.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    const MT_BASE = 'https://chicstory.github.io/metalsterminal/data';
+    let pricesData = null;
+    let historyData = null;
+    let reportsMap = {};
+    let openMetals = new Set();
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function initMetalsHub() {
+      try {
+        const ts = Date.now();
+        const [pRes, hRes, rRes] = await Promise.all([
+          fetch(`${MT_BASE}/prices.json?v=${ts}`),
+          fetch(`${MT_BASE}/history.json?v=${ts}`).catch(() => null),
+          fetch(`${MT_BASE}/reports.json?v=${ts}`).catch(() => null)
+        ]);
+        pricesData = await pRes.json();
+        if (hRes && hRes.ok) historyData = await hRes.json();
+        if (rRes && rRes.ok) {
+          const rList = await rRes.json();
+          if (Array.isArray(rList)) {
+            rList.forEach(rep => { reportsMap[rep.metal_key] = rep; });
+          }
+        }
+
+        const badge = document.getElementById('metalsSyncBadge');
+        if (badge && pricesData.display_date) {
+          badge.textContent = `${pricesData.display_date} · 환율 ${Number(pricesData.usd_rate || 0).toLocaleString()}원`;
+        }
+        renderMetalsSections();
+        renderPpsTable();
+      } catch (err) {
+        document.getElementById('metalsSectionsWrap').innerHTML =
+          '<div class="metal-section-card" style="text-align:center; color:#dc2626; padding:30px;">시세 데이터를 불러오지 못했습니다.</div>';
+      }
+    }
+
+    function buildMiniSvgChart(key) {
+      if (!historyData || !Array.isArray(historyData.dates) || !historyData.series || !historyData.series[key]) {
+        return '<div style="font-size:12px; color:#64748b;">30일 시계열 차트 데이터 없음</div>';
+      }
+      const vals = historyData.series[key].filter(v => typeof v === 'number');
+      if (vals.length < 2) return '';
+      const min = Math.min(...vals);
+      const max = Math.max(...vals);
+      const span = max - min || 1;
+      const w = 440;
+      const h = 86;
+      const pts = vals.map((v, i) => {
+        const x = (i / (vals.length - 1)) * (w - 16) + 8;
+        const y = h - 10 - ((v - min) / span) * (h - 22);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      const firstDate = (historyData.dates[0] || '').slice(5);
+      const lastDate = (historyData.dates[historyData.dates.length - 1] || '').slice(5);
+      return `
+        <div style="display:flex; justify-content:space-between; font-size:11px; color:#64748b; margin-bottom:4px;">
+          <span>30일 추이 (${escapeHtml(firstDate)} ~ ${escapeHtml(lastDate)})</span>
+          <span>저점 ${min.toLocaleString()} / 고점 ${max.toLocaleString()}</span>
+        </div>
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:86px; display:block;">
+          <polyline fill="none" stroke="#2563eb" stroke-width="2.2" points="${pts}" />
+        </svg>
+      `;
+    }
+
+    function toggleMetalRow(key) {
+      if (openMetals.has(key)) openMetals.delete(key);
+      else openMetals.add(key);
+      renderMetalsSections();
+    }
+
+    function renderMetalsSections() {
+      if (!pricesData || !Array.isArray(pricesData.sections)) return;
+      const wrap = document.getElementById('metalsSectionsWrap');
+      wrap.innerHTML = pricesData.sections.map(sec => `
+        <section class="metal-section-card">
+          <div class="msc-head">
+            <span class="msc-title">${escapeHtml(sec.section_name)}</span>
+            <span style="font-size:11.5px; color:#64748b;">행 클릭 시 30일 차트·AI 리포트 열림</span>
+          </div>
+          <div class="radar-table-wrap">
+            <table class="radar-table">
+              <thead>
+                <tr>
+                  <th style="min-width:130px;">품목</th>
+                  <th style="text-align:right;">국내 환산가</th>
+                  <th style="text-align:right;">국제 기준가</th>
+                  <th style="text-align:right;">전일비</th>
+                  <th style="text-align:center;">모멘텀</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(sec.items || []).map(item => {
+                  const isOpen = openMetals.has(item.key);
+                  const diffPct = Number(item.diff_pct || 0);
+                  const diffClass = diffPct > 0 ? 'diff-up' : diffPct < 0 ? 'diff-down' : 'diff-flat';
+                  const diffSign = diffPct > 0 ? '+' : '';
+                  const mom = item.momentum || {};
+                  const momCls = (mom.score >= 70) ? 'hot' : (mom.score <= 30) ? 'cool' : '';
+                  const rep = reportsMap[item.key];
+                  const ai = (rep && rep.ai_analysis) ? rep.ai_analysis : {};
+
+                  const rowHtml = `
+                    <tr class="metal-row${isOpen ? ' is-open' : ''}" onclick="toggleMetalRow('${escapeHtml(item.key)}')">
+                      <td>
+                        <div style="font-weight:700; color:#0f172a;">${escapeHtml(item.name_kr)} <span style="font-size:11px; color:#94a3b8;">▼</span></div>
+                        <div style="font-size:11px; color:#64748b;">${escapeHtml(item.name_en)} · ${escapeHtml(item.source)}</div>
+                      </td>
+                      <td style="text-align:right; font-family:'JetBrains Mono', monospace; font-weight:700;">
+                        ${Number(item.krw_price || 0).toLocaleString()} <span style="font-size:11px; color:#64748b;">${escapeHtml(item.unit)}</span>
+                      </td>
+                      <td style="text-align:right; font-family:'JetBrains Mono', monospace; color:#475569;">
+                        ${escapeHtml(item.raw_usd || '-')}
+                      </td>
+                      <td style="text-align:right; font-family:'JetBrains Mono', monospace;" class="${diffClass}">
+                        ${diffSign}${diffPct.toFixed(1)}%
+                      </td>
+                      <td style="text-align:center;">
+                        <span class="mom-pill ${momCls}">${escapeHtml(mom.label || '-')} ${mom.score ? '(' + mom.score + ')' : ''}</span>
+                      </td>
+                    </tr>
+                  `;
+                  if (!isOpen) return rowHtml;
+
+                  const detailHtml = `
+                    <tr class="metal-detail-row">
+                      <td colspan="5" class="metal-detail-cell">
+                        <div class="md-box">
+                          <div class="md-chart-wrap">${buildMiniSvgChart(item.key)}</div>
+                          ${rep ? `
+                            <div class="md-report-box">
+                              <div class="md-report-title">📰 ${escapeHtml(rep.title)}</div>
+                              <div>${escapeHtml(ai.summary || ai.outlook || rep.pub_datetime || '')}</div>
+                              ${ai.outlook ? `<div style="margin-top:6px; color:#1e40af;"><strong>전망:</strong> ${escapeHtml(ai.outlook)}</div>` : ''}
+                            </div>
+                          ` : ''}
+                        </div>
+                      </td>
+                    </tr>
+                  `;
+                  return rowHtml + detailHtml;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      `).join('');
+    }
+
+    function renderPpsTable() {
+      const tbody = document.getElementById('ppsTableBody');
+      if (!pricesData || !Array.isArray(pricesData.pps_stockpiles) || !pricesData.pps_stockpiles.length) {
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:20px; color:#64748b;">조달청 고시 데이터가 없습니다.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = pricesData.pps_stockpiles.map(row => `
+        <tr>
+          <td>
+            <div style="font-weight:700; color:#0f172a;">${escapeHtml(row.item_name)}</div>
+            <div style="font-size:11px; color:#64748b;">${escapeHtml(row.region)}</div>
+          </td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; font-weight:700;">${Number(row.price_kg || 0).toLocaleString()}원</td>
+          <td style="text-align:right; font-family:'JetBrains Mono', monospace; color:#475569;">${Number(row.price_ton || 0).toLocaleString()}원</td>
+          <td style="font-size:12px;">${escapeHtml(row.limit || '-')}</td>
+          <td style="font-size:12px; color:#64748b;">${escapeHtml(row.date || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', initMetalsHub);
+  </script>
+</body>
+</html>

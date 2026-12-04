@@ -12,13 +12,242 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>justmakehabit - 듀얼 레이더 (PLM100 &amp; PLV100 퀀트)</title>
-  <meta name="description" content="1부 리그 글로벌 과점 해자(PLM100)와 2부 리그 텐배거 벤처(PLV100) 200개 종목 듀얼 퀀트 레이더.">
+  <meta name="description" content="1부 리그 글로벌 과점 해자(PLM100)와 2부 리그 텐배거 벤처(PLV100) 200개 종목 듀얼 퀀트 레이더. 지수 추이 차트, RSI 과매도, 핵심 해자 및 IF 시나리오·킬스위치 아코디언.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pretendard:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    /* 통합 레이더 지수 KPI & 차트 */
+    .radar-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 700px) {
+      .radar-kpi-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .radar-kpi-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 14px 16px;
+      border-top: 3px solid #2563eb;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .radar-kpi-card.plv { border-top-color: #7c3aed; }
+    .radar-kpi-card.spy { border-top-color: #d97706; }
+    .rk-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .rk-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+    .rk-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #eff6ff;
+      color: #2563eb;
+    }
+    .radar-kpi-card.plv .rk-badge { background: #f5f3ff; color: #7c3aed; }
+    .radar-kpi-card.spy .rk-badge { background: #fffbeb; color: #d97706; }
+    .rk-val-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .rk-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .rk-ret {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .rk-ret.up { color: #059669; }
+    .rk-ret.down { color: #ef4444; }
+    .rk-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .radar-chart-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .rcc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .rcc-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    .rcc-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+    .rcc-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+    .rcc-canvas-wrap {
+      position: relative;
+      height: 175px;
+      width: 100%;
+    }
+
+    /* 클릭형 아코디언 테이블 행 */
+    .radar-row-main {
+      cursor: pointer;
+      transition: background-color 0.14s ease;
+    }
+    .radar-row-main:hover {
+      background-color: #f8fafc;
+    }
+    .radar-row-main.is-open {
+      background-color: #eff6ff;
+    }
+    .row-chevron {
+      display: inline-block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-left: 5px;
+      transition: transform 0.18s ease;
+    }
+    .radar-row-main.is-open .row-chevron {
+      transform: rotate(180deg);
+      color: #2563eb;
+    }
+    .radar-detail-row {
+      background: #f8fafc;
+    }
+    .radar-detail-cell {
+      padding: 14px 16px !important;
+      border-top: none !important;
+    }
+    .rd-grid {
+      display: grid;
+      gap: 10px;
+    }
+    .rd-thesis {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-left: 3px solid #2563eb;
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #334155;
+      line-height: 1.55;
+    }
+    .rd-scenarios {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .rd-scenarios {
+        grid-template-columns: 1fr;
+      }
+    }
+    .rd-sc-box {
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.5;
+    }
+    .rd-sc-best {
+      background: #ecfdf5;
+      border-left: 3px solid #10b981;
+      color: #065f46;
+    }
+    .rd-sc-worst {
+      background: #fef2f2;
+      border-left: 3px solid #ef4444;
+      color: #991b1b;
+    }
+    .rd-sc-kill {
+      background: #fffbeb;
+      border-left: 3px solid #f59e0b;
+      color: #92400e;
+    }
+    .rd-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 4px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .rd-range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 200px;
+    }
+    .rd-range-track {
+      position: relative;
+      flex: 1;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      max-width: 180px;
+    }
+    .rd-range-pin {
+      position: absolute;
+      top: -3px;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border: 2.5px solid #2563eb;
+      border-radius: 50%;
+      transform: translateX(-50%);
+    }
+    .rd-ext-link {
+      font-weight: 700;
+      color: #2563eb;
+      text-decoration: none;
+    }
+    .rd-ext-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
 
@@ -41,37 +270,123 @@
     </div>
   </header>
 
-  <!-- 표준 2단 레이아웃 -->
-  <div class="standard-layout">
+  <!-- 투자 3단 레이아웃 (좌측 투자 LNB 210px + 중앙 본문 + 우측 매크로 250px) -->
+  <div class="tools-layout-3col">
     
+    <!-- 좌측: 투자 섹션 내비게이션 LNB -->
+    <aside class="sidebar-left">
+      <div class="tool-nav-card">
+        <div class="tool-nav-header">
+          <span class="tn-title">📈 투자 터미널</span>
+          <span class="tn-badge">3종 가동</span>
+        </div>
+        <ul class="tool-nav-list">
+          <li>
+            <a href="invest.html" class="tool-nav-item active">
+              <span class="tni-icon">🎯</span>
+              <div class="tni-text">
+                <span class="tni-name">듀얼 레이더 (PLM·PLV)</span>
+                <span class="tni-desc">200종목 퀀트 · 해자 아코디언</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-metals.html" class="tool-nav-item">
+              <span class="tni-icon">⚡</span>
+              <div class="tni-text">
+                <span class="tni-name">국제 금속 시세</span>
+                <span class="tni-desc">철·비철·귀금속 12종 &amp; 리포트</span>
+              </div>
+            </a>
+          </li>
+          <li>
+            <a href="invest-scrap.html" class="tool-nav-item">
+              <span class="tni-icon">🏗️</span>
+              <div class="tni-text">
+                <span class="tni-name">스크랩 &amp; 폐촉매</span>
+                <span class="tni-desc">철 5등급 · 비철 수율 · 조달청</span>
+              </div>
+            </a>
+          </li>
+        </ul>
+        <div class="tool-nav-footer">
+          * 1초=1원의 규율로 구축한 주식·원자재 통합 사령탑
+        </div>
+      </div>
+    </aside>
+
     <!-- 중앙 본문 -->
-    <main class="main-content-area type-index">
+    <main class="main-content-area type-tools">
       
-      <!-- 카테고리 헤어로 -->
-      <section class="category-hero">
-        <span class="ch-badge">DUAL RADAR &amp; QUANT</span>
-        <h1 class="ch-title">📁 듀얼 레이더 (PLM &amp; PLV)</h1>
+      <!-- 카테고리 히어로 -->
+      <section class="category-hero" style="margin-bottom: 18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <span class="ch-badge" style="margin-bottom:0;">DUAL RADAR &amp; QUANT</span>
+          <span id="radarSyncBadge" style="font-family:'JetBrains Mono', monospace; font-size:11.5px; color:#64748b; background:#f8fafc; border:1px solid #e2e8f0; padding:3px 10px; border-radius:999px;">동기화 대기 중...</span>
+        </div>
+        <h1 class="ch-title">🎯 듀얼 레이더 (PLM100 &amp; PLV100)</h1>
         <p class="ch-desc">
-          감정에 휘둘리는 매매를 배제하고, 독점력과 실시간 과매도(RSI)·고점대비 낙폭 지표를 기준으로 리밸런싱합니다.<br>
-          1부 글로벌 과점·해자 챔피언(PLM100)과 2부 텐배거 유망 벤처(PLV100)의 200개 종목 퀀트 레이더입니다.
+          1부 글로벌 과점·해자 챔피언(PLM100)과 2부 텐배거 유망 벤처(PLV100) 200개 종목을 매일 추적합니다.<br>
+          <strong>종목 행을 클릭하면</strong> 핵심 해자(Thesis)와 IF 최상/최악 시나리오, 킬스위치가 아래로 펼쳐집니다.
         </p>
       </section>
 
-      <!-- 퀀트 레이더 대시보드 런처 배너 -->
-      <section class="radar-launcher-card">
-        <div class="rlc-left">
-          <h3>ThePathLab 듀얼 레이더 3.0 (PLM100 &amp; PLV100)</h3>
-          <p>글로벌 200개 종목 11월 1,000pt 기준 지수, 실시간 52주 레인지, RSI 과매도 및 킬스위치 점검</p>
+      <!-- 실시간 듀얼 지수 KPI 3카드 (radar 통합) -->
+      <section class="radar-kpi-grid" aria-label="듀얼 레이더 벤치마크 지수">
+        <div class="radar-kpi-card">
+          <div class="rk-top">
+            <span class="rk-label">1부 리그: 철옹성 독점 해자</span>
+            <span class="rk-badge">PLM100</span>
+          </div>
+          <div class="rk-val-row">
+            <span class="rk-val" id="plmIdxVal">-</span>
+            <span class="rk-ret" id="plmRetVal">-</span>
+          </div>
+          <div class="rk-sub">기준: 2026-11-02 = 1,000.00 pt</div>
         </div>
-        <a href="radar/index.html" class="rlc-btn" target="_blank" rel="noopener">
-          풀스크린 레이더 열기 <i class="bi bi-box-arrow-up-right"></i>
-        </a>
+        <div class="radar-kpi-card plv">
+          <div class="rk-top">
+            <span class="rk-label">2부 리그: 텐배거 벤처 육성</span>
+            <span class="rk-badge">PLV100</span>
+          </div>
+          <div class="rk-val-row">
+            <span class="rk-val" id="plvIdxVal">-</span>
+            <span class="rk-ret" id="plvRetVal">-</span>
+          </div>
+          <div class="rk-sub">기준: 2026-11-02 = 1,000.00 pt</div>
+        </div>
+        <div class="radar-kpi-card spy">
+          <div class="rk-top">
+            <span class="rk-label">시장 벤치마크 (S&amp;P 500)</span>
+            <span class="rk-badge">SPY</span>
+          </div>
+          <div class="rk-val-row">
+            <span class="rk-val" id="spyIdxVal">-</span>
+            <span class="rk-ret" id="spyRetVal">-</span>
+          </div>
+          <div class="rk-sub">동일 기준일 상대 비교</div>
+        </div>
       </section>
 
-      <!-- 종목 리스트 섹션 (PLM / PLV 리그 탭 전환) -->
+      <!-- 지수 추이 비교 Chart.js -->
+      <section class="radar-chart-card">
+        <div class="rcc-head">
+          <span class="rcc-title">📈 지수 추이 비교 (11월 2일 1,000pt 베이스 상대 누적 곡선)</span>
+          <div class="rcc-legend">
+            <span><span class="rcc-dot" style="background:#2563eb;"></span>PLM100</span>
+            <span><span class="rcc-dot" style="background:#7c3aed;"></span>PLV100</span>
+            <span><span class="rcc-dot" style="background:#d97706;"></span>SPY</span>
+          </div>
+        </div>
+        <div class="rcc-canvas-wrap">
+          <canvas id="investIndexChart"></canvas>
+        </div>
+      </section>
+
+      <!-- 종목 리스트 섹션 (PLM / PLV 리그 탭 전환 + 클릭 아코디언) -->
       <section class="invest-box">
         <div class="invest-box-head">
-          <h3>🎯 퀀트 레이더 종목 리스트</h3>
+          <h3>🔍 퀀트 레이더 종목 리스트 (행 클릭 시 해자·시나리오 펼침)</h3>
           <div style="display: flex; gap: 8px;">
             <button class="rb-badge" id="tabPlmBtn" onclick="switchInvestTab('PLM')" style="cursor: pointer; padding: 6px 14px; background: #2563eb; color: #fff; font-weight: 700; border: none; border-radius: 6px;">1부 리그 (PLM100)</button>
             <button class="rb-badge qtr" id="tabPlvBtn" onclick="switchInvestTab('PLV')" style="cursor: pointer; padding: 6px 14px; background: #f1f5f9; color: #64748b; font-weight: 700; border: none; border-radius: 6px;">2부 리그 (PLV100)</button>
@@ -104,10 +419,10 @@
                 전체 <span class="ic-chip-count" id="countAll">100</span>
               </button>
               <button class="ic-chip" id="chipOversold" onclick="filterInvestList('oversold')">
-                🌊 RSI &lt; 35 바닥 <span class="ic-chip-count" id="countOversold">31</span>
+                🌊 RSI &lt; 35 바닥 <span class="ic-chip-count" id="countOversold">-</span>
               </button>
               <button class="ic-chip" id="chipDrop" onclick="filterInvestList('drop30')">
-                🔻 -30%+ 낙폭 <span class="ic-chip-count" id="countDrop">30</span>
+                🔻 -30%+ 낙폭 <span class="ic-chip-count" id="countDrop">-</span>
               </button>
             </div>
             <div class="icb-count-text" id="resultCountText">조회 결과: 총 100개 종목</div>
@@ -118,37 +433,35 @@
           <table class="radar-table">
             <thead>
               <tr>
-                <th style="width: 100px;">티커</th>
-                <th style="min-width: 140px;">기업명 / 섹터</th>
-                <th style="width: 90px; text-align: right;">현재가</th>
+                <th style="width: 110px;">티커</th>
+                <th style="min-width: 160px;">기업명 / 섹터</th>
+                <th style="width: 95px; text-align: right;">현재가</th>
                 <th style="width: 95px; text-align: right;">고점대비</th>
-                <th style="width: 90px; text-align: center;">RSI</th>
-                <th style="min-width: 200px;">핵심 해자 (Thesis) &amp; 킬스위치</th>
+                <th style="width: 85px; text-align: center;">RSI</th>
               </tr>
             </thead>
             <tbody id="investTableBody">
               <tr>
-                <td colspan="6" style="text-align: center; padding: 30px; color: #64748b;">레이더 데이터를 불러오는 중...</td>
+                <td colspan="5" style="text-align: center; padding: 30px; color: #64748b;">레이더 데이터를 불러오는 중...</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div style="margin-top: 16px; text-align: center;">
-          <a href="radar/index.html" target="_blank" rel="noopener" style="font-size: 13px; font-weight: 600; color: #2563eb; text-decoration: none;">
-            200개 종목 인터랙티브 차트 및 전체 시세 보기 →
+        <div style="margin-top: 14px; text-align: right;">
+          <a href="radar/index.html" target="_blank" rel="noopener" style="font-size: 12.5px; font-weight: 600; color: #64748b; text-decoration: none;">
+            기존 풀스크린 카드뷰(radar/) 열기 <i class="bi bi-box-arrow-up-right"></i>
           </a>
         </div>
       </section>
 
-      <!-- 투자 생각 아카이브 (코어 원칙 & 현금흐름 2편 담백하게 유지) -->
+      <!-- 투자 생각 아카이브 (코어 원칙 & 현금흐름 2편 유지) -->
       <section class="subcat-group" style="margin-top: 24px; margin-bottom: 24px;">
         <div class="subcat-header">
           <h3>📝 투자 생각 (Personal Notes)</h3>
           <span class="subcat-count">2편</span>
         </div>
         <div class="archive-list">
-          
           <div class="archive-card">
             <div class="ac-top">
               <span class="ac-tag" style="background: #eff6ff; color: #2563eb;">코어 원칙</span>
@@ -159,7 +472,6 @@
               1부 글로벌 과점 챔피언(70%)과 2부 텐배거 벤처(30%)의 바벨 구조. 매일의 시세 노이즈에 일희일비하지 않고 그냥 들고 가면서, 분기 실적과 킬스위치를 점검해 교체하는 승강제 룰.
             </p>
           </div>
-
           <div class="archive-card">
             <div class="ac-top">
               <span class="ac-tag" style="background: #f5f3ff; color: #7c3aed;">현금흐름</span>
@@ -170,23 +482,22 @@
               초당 1원을 아끼고 모아 만든 월 $1,000의 투자 탄약. 급락장에서도 흔들리지 않는 안전 USD 예수금(RP) 버퍼와 기계적 적립 시스템의 수학적 우위.
             </p>
           </div>
-
         </div>
       </section>
 
     </main>
 
-    <!-- 우측: 실시간 거시 경제 배너 & 듀얼 레이더 요약 -->
+    <!-- 우측: 실시간 거시 경제 배너 -->
     <aside class="sidebar-right">
       <div class="macro-card">
         <div class="macro-header">
           <span class="macro-title">📊 거시 경제 지표</span>
-          <span class="macro-badge" id="macroDate">10월 24일 기준</span>
+          <span class="macro-badge" id="macroDate">12월 기준</span>
         </div>
         <div class="macro-list">
           <div class="macro-item">
             <span class="m-label">원/달러 환율</span>
-            <span class="m-val" id="macroUsdKrw">1,338.4원</span>
+            <span class="m-val" id="macroUsdKrw">1,319.7원</span>
           </div>
           <div class="macro-item">
             <span class="m-label">한국 기준금리</span>
@@ -202,37 +513,19 @@
         </div>
       </div>
 
-      <!-- 듀얼 레이더 요약 위젯 (PLM100 & PLV100) -->
       <div class="holding-card">
         <div class="holding-header">
-          <span class="holding-title">🎯 ThePathLab 듀얼 레이더</span>
-          <span class="holding-badge" style="background: #eff6ff; color: #2563eb;">3.0 정규</span>
+          <span class="holding-title">⚡ 원자재 터미널 연동</span>
+          <span class="holding-badge" style="background:#fef3c7; color:#b45309;">LIVE</span>
         </div>
-        
-        <!-- 리그 1: PLM100 -->
-        <div class="holding-stock-box" style="margin-bottom: 8px;">
-          <div class="h-stock-top">
-            <span class="h-ticker" style="color: #1e40af; font-weight: 700;">🏛️ 1부 리그 (PLM100)</span>
-            <span class="h-qty" style="color: #2563eb; background: #eff6ff; border-color: #bfdbfe; font-weight: 700;">100종목</span>
-          </div>
-          <div style="font-size: 11.5px; color: #64748b; margin-top: 4px; line-height: 1.4;">
-            글로벌 과점·해자 챔피언 유니버스 (자산 70% 배분 타깃)
-          </div>
-        </div>
-
-        <!-- 리그 2: PLV100 -->
-        <div class="holding-stock-box" style="margin-bottom: 12px;">
-          <div class="h-stock-top">
-            <span class="h-ticker" style="color: #6b21a8; font-weight: 700;">🚀 2부 리그 (PLV100)</span>
-            <span class="h-qty" style="color: #7c3aed; background: #f5f3ff; border-color: #ddd6fe; font-weight: 700;">100종목</span>
-          </div>
-          <div style="font-size: 11.5px; color: #64748b; margin-top: 4px; line-height: 1.4;">
-            텐배거 유망 성장·혁신 벤처 육성 (자산 30% 배분 타깃)
-          </div>
-        </div>
-
-        <a href="radar/index.html" class="holding-link-btn" target="_blank" rel="noopener">
-          풀스크린 퀀트 레이더 대시보드 <i class="bi bi-box-arrow-up-right"></i>
+        <p style="font-size:12px; color:#64748b; line-height:1.5; margin-bottom:10px;">
+          구리·알루미늄·니켈·백금족 등 국제 금속 12종과 국내 스크랩·폐촉매 시세를 투자 허브 안에서 바로 확인하세요.
+        </p>
+        <a href="invest-metals.html" class="holding-link-btn" style="margin-bottom:6px; background:#2563eb; color:#ffffff; border:1px solid #1d4ed8;">
+          ⚡ 국제 금속 시세 보기 →
+        </a>
+        <a href="invest-scrap.html" class="holding-link-btn">
+          🏗️ 스크랩 &amp; 폐촉매 시세 →
         </a>
       </div>
     </aside>
@@ -240,18 +533,13 @@
   </div>
 
   <footer class="site-footer">
-    <div class="footer-inner">
-      <p>© 2026 justmakehabit. All rights reserved.</p>
-      <div class="footer-links">
-        <a href="about.html">소개 (About)</a>
-        <span>·</span>
-        <a href="invest.html">개인투자</a>
-        <span>·</span>
-        <a href="index.html">홈</a>
-      </div>
+    <div class="footer-container">
+      <p class="f-copyright">© 2026 justmakehabit. All rights reserved.</p>
+      <p class="f-desc">매일의 작은 규율과 실측 데이터가 모여 단단한 자립을 만듭니다.</p>
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="app.js"></script>
   <script>
     let investData = null;
@@ -259,17 +547,116 @@
     let currentFilter = 'all';
     let currentSort = 'default';
     let searchKeyword = '';
+    let expandedTickers = new Set();
+    let indexChartInstance = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
 
     async function loadInvestRadar() {
       try {
         const res = await fetch('radar/radar_data.json?v=' + Date.now());
         investData = await res.json();
+        const badge = document.getElementById('radarSyncBadge');
+        if (badge && investData.updated) {
+          badge.textContent = investData.updated + ' KST 갱신';
+        }
+        renderRadarIndices(investData.indices);
+        renderRadarChart(investData.history);
         updateFilterCounts();
         renderInvestTable();
       } catch (err) {
-        document.getElementById('investTableBody').innerHTML = 
-          '<tr><td colspan="6" style="text-align: center; color: #ef4444; padding: 20px;">데이터를 불러오지 못했습니다.</td></tr>';
+        document.getElementById('investTableBody').innerHTML =
+          '<tr><td colspan="5" style="text-align: center; color: #ef4444; padding: 20px;">데이터를 불러오지 못했습니다.</td></tr>';
       }
+    }
+
+    function renderRadarIndices(idx) {
+      if (!idx) return;
+      const setCard = (valId, retId, obj) => {
+        if (!obj) return;
+        document.getElementById(valId).textContent = Number(obj.current).toFixed(2);
+        const r = document.getElementById(retId);
+        const pct = Number(obj.return_pct);
+        r.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        r.className = 'rk-ret ' + (pct >= 0 ? 'up' : 'down');
+      };
+      setCard('plmIdxVal', 'plmRetVal', idx.plm100);
+      setCard('plvIdxVal', 'plvRetVal', idx.plv100);
+      setCard('spyIdxVal', 'spyRetVal', idx.spy);
+    }
+
+    function renderRadarChart(history) {
+      if (!history || !history.length || typeof Chart === 'undefined') return;
+      const ctx = document.getElementById('investIndexChart').getContext('2d');
+      const labels = history.map(h => h.date.slice(5));
+      if (indexChartInstance) indexChartInstance.destroy();
+      indexChartInstance = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'PLM100 (1부)',
+              data: history.map(h => h.plm100),
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.08)',
+              borderWidth: 2.2,
+              tension: 0.3,
+              pointRadius: 2.8,
+              pointBackgroundColor: '#2563eb'
+            },
+            {
+              label: 'PLV100 (2부)',
+              data: history.map(h => h.plv100),
+              borderColor: '#7c3aed',
+              backgroundColor: 'rgba(124, 58, 237, 0.08)',
+              borderWidth: 2.2,
+              tension: 0.3,
+              pointRadius: 2.8,
+              pointBackgroundColor: '#7c3aed'
+            },
+            {
+              label: 'SPY (S&P500)',
+              data: history.map(h => h.spy),
+              borderColor: '#d97706',
+              backgroundColor: 'transparent',
+              borderWidth: 1.8,
+              borderDash: [4, 4],
+              tension: 0.3,
+              pointRadius: 2.5,
+              pointBackgroundColor: '#d97706'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              mode: 'index',
+              intersect: false,
+              backgroundColor: '#0f172a'
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(15, 23, 42, 0.05)' },
+              ticks: { font: { size: 11 }, color: '#64748b' }
+            },
+            y: {
+              grid: { color: 'rgba(15, 23, 42, 0.05)' },
+              ticks: { font: { size: 11 }, color: '#64748b' }
+            }
+          }
+        }
+      });
     }
 
     function updateFilterCounts() {
@@ -277,18 +664,14 @@
       const items = (currentTab === 'PLM') ? investData.plm100_items : investData.plv100_items;
       const oversoldCount = items.filter(i => i.rsi < 35).length;
       const dropCount = items.filter(i => i.from_high_pct <= -30).length;
-
-      const cAll = document.getElementById('countAll');
-      const cOvr = document.getElementById('countOversold');
-      const cDrp = document.getElementById('countDrop');
-
-      if (cAll) cAll.textContent = items.length;
-      if (cOvr) cOvr.textContent = oversoldCount;
-      if (cDrp) cDrp.textContent = dropCount;
+      document.getElementById('countAll').textContent = items.length;
+      document.getElementById('countOversold').textContent = oversoldCount;
+      document.getElementById('countDrop').textContent = dropCount;
     }
 
     function switchInvestTab(tab) {
       currentTab = tab;
+      expandedTickers.clear();
       const plmBtn = document.getElementById('tabPlmBtn');
       const plvBtn = document.getElementById('tabPlvBtn');
       const desc = document.getElementById('tabDescText');
@@ -300,7 +683,7 @@
         plvBtn.style.color = '#64748b';
         desc.innerHTML = '🏛️ <strong>1부 리그: PLM100</strong> — 글로벌 과점·해자 챔피언 (포트폴리오 70% 배분 타깃)';
       } else {
-        plvBtn.style.background = '#8b5cf6';
+        plvBtn.style.background = '#7c3aed';
         plvBtn.style.color = '#fff';
         plmBtn.style.background = '#f1f5f9';
         plmBtn.style.color = '#64748b';
@@ -330,7 +713,6 @@
       const activeEl = document.getElementById(activeId);
       if (activeEl) activeEl.classList.add('active');
 
-      // 필터 클릭 시 사용자가 직관적으로 체감할 수 있도록 자동 정렬 연동
       const sortSelect = document.getElementById('investSortSelect');
       if (flt === 'oversold') {
         currentSort = 'rsi_asc';
@@ -338,11 +720,10 @@
       } else if (flt === 'drop30') {
         currentSort = 'drop_asc';
         if (sortSelect) sortSelect.value = 'drop_asc';
-      } else if (flt === 'all') {
+      } else {
         currentSort = 'default';
         if (sortSelect) sortSelect.value = 'default';
       }
-
       renderInvestTable();
     }
 
@@ -350,7 +731,16 @@
       if (!val) return '-';
       if (country === 'KR') return Math.round(val).toLocaleString() + '원';
       if (country === 'JP') return '¥' + Math.round(val).toLocaleString();
-      return '$' + val.toFixed(2);
+      return '$' + Number(val).toFixed(2);
+    }
+
+    function toggleStockDetail(ticker) {
+      if (expandedTickers.has(ticker)) {
+        expandedTickers.delete(ticker);
+      } else {
+        expandedTickers.add(ticker);
+      }
+      renderInvestTable();
     }
 
     function renderInvestTable() {
@@ -359,43 +749,29 @@
       const countEl = document.getElementById('resultCountText');
       const items = (currentTab === 'PLM') ? investData.plm100_items : investData.plv100_items;
 
-      // 1. 필터링
       let filtered = items.filter(item => {
-        // 검색어 매칭
         if (searchKeyword) {
           const mTicker = item.ticker.toLowerCase().includes(searchKeyword);
           const mName = item.name.toLowerCase().includes(searchKeyword);
           if (!mTicker && !mName) return false;
         }
-        // 퀵 필터 매칭
-        if (currentFilter === 'oversold') {
-          return item.rsi < 35;
-        } else if (currentFilter === 'drop30') {
-          return item.from_high_pct <= -30;
-        }
+        if (currentFilter === 'oversold') return item.rsi < 35;
+        if (currentFilter === 'drop30') return item.from_high_pct <= -30;
         return true;
       });
 
-      // 2. 정렬
       filtered.sort((a, b) => {
-        if (currentSort === 'default' || currentSort === 'drop_asc') {
-          return a.from_high_pct - b.from_high_pct; // 고점 대비 낙폭 큰 순 (-74% -> -50%)
-        } else if (currentSort === 'rsi_asc') {
-          return a.rsi - b.rsi; // RSI 극저점 바닥순 (16 -> 20 -> 30)
-        } else if (currentSort === 'price_desc') {
-          return (b.price || 0) - (a.price || 0); // 가격 높은 순
-        } else if (currentSort === 'ticker_asc') {
-          return a.ticker.localeCompare(b.ticker); // 티커 알파벳순
-        }
+        if (currentSort === 'default' || currentSort === 'drop_asc') return a.from_high_pct - b.from_high_pct;
+        if (currentSort === 'rsi_asc') return a.rsi - b.rsi;
+        if (currentSort === 'price_desc') return (b.price || 0) - (a.price || 0);
+        if (currentSort === 'ticker_asc') return a.ticker.localeCompare(b.ticker);
         return 0;
       });
 
-      if (countEl) {
-        countEl.textContent = `조회 결과: 총 ${filtered.length}개 종목`;
-      }
+      if (countEl) countEl.textContent = `조회 결과: 총 ${filtered.length}개 종목`;
 
       if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 35px; color: #64748b;">조건에 일치하는 종목이 없습니다.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align: center; padding: 35px; color: #64748b;">조건에 일치하는 종목이 없습니다.</td></tr>';
         return;
       }
 
@@ -403,31 +779,70 @@
         let rsiClass = 'mid';
         if (item.rsi < 35) rsiClass = 'low';
         else if (item.rsi > 65) rsiClass = 'high';
+        const isOpen = expandedTickers.has(item.ticker);
+        const low52 = Number(item.low_52w || 0);
+        const high52 = Number(item.high_52w || 0);
+        const price = Number(item.price || 0);
+        const rangePct = (high52 > low52) ? Math.min(100, Math.max(0, ((price - low52) / (high52 - low52)) * 100)) : 50;
+        const chartUrl = `https://finance.yahoo.com/quote/${encodeURIComponent(item.ticker)}`;
 
-        return `
-          <tr>
+        const mainRow = `
+          <tr class="radar-row-main${isOpen ? ' is-open' : ''}" onclick="toggleStockDetail('${escapeHtml(item.ticker)}')">
             <td>
-              <a href="radar/index.html" target="_blank" rel="noopener" class="ticker-link">${item.ticker}</a>
+              <span class="ticker-link">${escapeHtml(item.ticker)}</span>
+              <span class="row-chevron">▼</span>
             </td>
             <td>
-              <div style="font-weight: 600; color: #0f172a;">${item.name}</div>
-              <div style="font-size: 11px; color: #64748b;">${item.sector}</div>
+              <div style="font-weight: 600; color: #0f172a;">${escapeHtml(item.name)}</div>
+              <div style="font-size: 11px; color: #64748b;">${escapeHtml(item.sector)}</div>
             </td>
             <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600;">
               ${formatItemPrice(item.price, item.country)}
             </td>
             <td style="text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 600; color: ${item.from_high_pct <= -30 ? '#ef4444' : '#64748b'};">
-              ${item.from_high_pct.toFixed(1)}%
+              ${Number(item.from_high_pct).toFixed(1)}%
             </td>
             <td style="text-align: center;">
               <span class="rsi-pill ${rsiClass}">${item.rsi}</span>
             </td>
-            <td style="font-size: 11.5px; line-height: 1.4;">
-              <div style="color: #334155;"><strong>해자:</strong> ${item.thesis || '-'}</div>
-              <div style="color: #ef4444; margin-top: 2px;"><strong>킬스위치:</strong> ${item.kill_switch || '-'}</div>
+          </tr>
+        `;
+
+        if (!isOpen) return mainRow;
+
+        const detailRow = `
+          <tr class="radar-detail-row">
+            <td colspan="5" class="radar-detail-cell">
+              <div class="rd-grid">
+                <div class="rd-thesis">
+                  <strong>🏛️ 핵심 해자 (Thesis):</strong> ${escapeHtml(item.thesis || '데이터 준비 중')}
+                </div>
+                <div class="rd-scenarios">
+                  <div class="rd-sc-box rd-sc-best">
+                    <strong>🟢 최상 시나리오 (IF Best):</strong><br>${escapeHtml(item.best_case || '업황·실적 모멘텀 가속')}
+                  </div>
+                  <div class="rd-sc-box rd-sc-worst">
+                    <strong>🔴 최악 시나리오 (IF Worst):</strong><br>${escapeHtml(item.worst_case || '밸류에이션 멀티플 압축')}
+                  </div>
+                </div>
+                <div class="rd-sc-box rd-sc-kill">
+                  <strong>⚠️ 킬스위치 (Kill Switch):</strong> ${escapeHtml(item.kill_switch || '-')}
+                </div>
+                <div class="rd-footer">
+                  <div class="rd-range-wrap">
+                    <span>52주 레인지: ${formatItemPrice(low52, item.country)}</span>
+                    <div class="rd-range-track"><div class="rd-range-pin" style="left:${rangePct.toFixed(1)}%;"></div></div>
+                    <span>${formatItemPrice(high52, item.country)}</span>
+                  </div>
+                  <a href="${chartUrl}" target="_blank" rel="noopener" class="rd-ext-link" onclick="event.stopPropagation()">
+                    Yahoo Finance 차트 보기 <i class="bi bi-box-arrow-up-right"></i>
+                  </a>
+                </div>
+              </div>
             </td>
           </tr>
         `;
+        return mainRow + detailRow;
       }).join('');
     }
 
