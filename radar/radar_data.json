@@ -1,5 +1,5 @@
 {
-  "updated": "2026년 12월 08일 16:52",
+  "updated": "2026년 12월 08일 19:57",
   "base_date": "2026-11-02",
   "beta_status": {
     "is_beta": true,
@@ -2221,10 +2221,10 @@
       "league": "PLM",
       "price": 1035.23,
       "base_price": 919.96,
-      "high52": 1037.96,
+      "high52": 1037.82,
       "low52": 591.52,
       "return_pct": 12.53,
-      "from_high_pct": -0.3,
+      "from_high_pct": -0.2,
       "from_low_pct": 75.0,
       "range_pct": 99.4,
       "rsi": 72.7,
