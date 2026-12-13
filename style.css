@@ -2556,6 +2556,17 @@ body {
 @media (max-width: 860px) {
   .tools-layout-3col {
     grid-template-columns: 1fr;
+    margin: 14px auto 48px;
+    padding: 0 12px;
+    gap: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .tools-layout-3col .main-content-area,
+  .tools-layout-3col .sidebar-left,
+  .tools-layout-3col .sidebar-right {
+    width: 100%;
+    min-width: 0;
   }
   .sidebar-left {
     order: -1;
@@ -3122,5 +3133,177 @@ body {
   }
   .gold-calc-card {
     padding: 16px 14px;
+  }
+}
+
+/* ==========================================================================
+   아티클 공통 컴포넌트 (.art-callout, .art-section, .art-footer-nav) & 모바일 가독성 보강
+   ========================================================================== */
+.art-callout {
+  background: #f8fafc;
+  border: 1px solid var(--border-color);
+  border-left: 4px solid var(--accent-blue);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 28px;
+}
+
+.art-callout .callout-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--accent-blue);
+  margin-bottom: 8px;
+}
+
+.art-callout p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 8px;
+  word-break: keep-all;
+}
+
+.art-callout p:last-child {
+  margin-bottom: 0;
+}
+
+.art-section {
+  margin-bottom: 30px;
+}
+
+.art-section h2 {
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.art-section p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin: 0 0 14px;
+  word-break: keep-all;
+}
+
+.art-footer-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+}
+
+.af-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background: #ffffff;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.15s ease;
+}
+
+.af-btn:hover {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.af-btn.primary {
+  background: var(--accent-blue);
+  border-color: var(--accent-blue);
+  color: #ffffff;
+}
+
+.af-btn.primary:hover {
+  background: #1d4ed8;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .art-title {
+    font-size: 18.5px;
+    line-height: 1.4;
+    word-break: keep-all;
+  }
+  .art-meta {
+    padding-bottom: 16px;
+    margin-bottom: 18px;
+  }
+  .art-callout {
+    padding: 14px 14px;
+    margin-bottom: 20px;
+  }
+  .art-callout p {
+    font-size: 13.5px;
+    line-height: 1.65;
+  }
+  .art-section {
+    margin-bottom: 22px;
+  }
+  .art-section h2,
+  .art-body h2 {
+    font-size: 16.5px;
+    margin: 22px 0 10px;
+  }
+  .art-section p,
+  .art-body p,
+  .art-bullets li {
+    font-size: 14px;
+    line-height: 1.7;
+    word-break: keep-all;
+  }
+  .art-table th,
+  .article-table th {
+    padding: 8px 9px;
+    font-size: 11px;
+  }
+  .art-table td,
+  .article-table td {
+    padding: 9px 9px;
+    font-size: 12px;
+    line-height: 1.45;
+    word-break: keep-all;
+  }
+  .math-box {
+    padding: 12px;
+    margin: 14px 0 18px;
+  }
+  .math-box pre {
+    font-size: 11px;
+    line-height: 1.55;
+  }
+  .art-footer-nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-top: 24px;
+    padding-top: 16px;
+  }
+  .af-btn {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+  .radar-table th {
+    padding: 8px 7px;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+  .radar-table td {
+    padding: 9px 7px;
+    font-size: 12px;
   }
 }
