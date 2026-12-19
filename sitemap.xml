@@ -89,6 +89,12 @@
 
   <!-- 아티클 -->
   <url>
+    <loc>https://justmakehabit.com/assets/2026-12-20-weekly-expense-dec-w3.html</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://justmakehabit.com/assets/2026-12-13-marginal-income-100k-leverage.html</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>monthly</changefreq>
